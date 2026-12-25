@@ -1,0 +1,12 @@
+#!/bin/sh
+[ -t 1 ] || exit 0
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH LC_ALL=C
+cd "$HOME/.pistar-motd" || exit 0
+{
+  /sbin/ip -o -4 addr
+  iw dev wlan0 link
+  df -k / /data
+  timeout -s KILL 0.30 mosquitto_sub -h 127.0.0.1 -W 1 -C 4 \
+    -t dmr-gateway/json -t dstar-gateway/json -t nxdn-gateway/json -t p25-gateway/json -F '%r %t %p'
+} 2>/dev/null | TZ=UTC awk -f screen.awk

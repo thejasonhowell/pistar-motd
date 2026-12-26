@@ -4,6 +4,10 @@ A green phosphor-style SSH welcome screen for amateur radio operators running **
 
 Created with [OpenAI Codex](https://openai.com/codex/) as a sister project to [Pi-Star LastQSO MQTT](https://github.com/thejasonhowell/pistar-lastqso-mqtt). MOTD gives you a snapshot at login. Run LastQSO when you want to watch contacts as they happen. Each works independently.
 
+[![Pi-Star MOTD in a green SSH terminal showing the N9NDF banner, system health and recent radio activity](docs/welcome.png)](docs/welcome.png)
+
+*Sample login with network and personal details redacted. Select the screenshot to view it full size.*
+
 ## What you see
 
 - Your callsign, location, Maidenhead grid, frequency and DMR ID, with a personalized greeting
